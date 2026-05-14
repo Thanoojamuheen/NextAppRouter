@@ -7,15 +7,20 @@ interface Product {
   id: number;
   title: string;
   price: number;
-  image: string;
+  thumbnail: string;
 }
 
 async function getProducts(): Promise<Product[]> {
   const res = await fetch(
-    "https://fakestoreapi.com/products"
+    "https://dummyjson.com/products",
+    {
+      cache: "no-store",
+    }
   );
 
-  return res.json();
+  const data = await res.json();
+
+  return data.products;
 }
 
 export default async function ProductsPage() {
@@ -36,20 +41,13 @@ export default async function ProductsPage() {
               className="col-md-3 mb-4"
               key={product.id}
             >
-              <div
-                className="card shadow h-100 d-flex flex-column"
-                style={{
-                  minHeight: "500px",
-                }}
-              >
-                {/* IMAGE */}
-
+              <div className="card shadow h-100">
                 <div className="p-3 text-center">
                   <Link
                     href={`/products/${product.id}`}
                   >
                     <img
-                      src={product.image}
+                      src={product.thumbnail}
                       alt={product.title}
                       height="220"
                       width="100%"
@@ -60,9 +58,7 @@ export default async function ProductsPage() {
                   </Link>
                 </div>
 
-                {/* BODY */}
-
-                <div className="card-body d-flex flex-column text-center">
+                <div className="card-body text-center d-flex flex-column">
                   <h6
                     style={{
                       minHeight: "60px",
@@ -71,15 +67,18 @@ export default async function ProductsPage() {
                     {product.title}
                   </h6>
 
-                  <h5 className="text-success mt-2">
+                  <h5 className="text-success">
                     ${product.price}
                   </h5>
 
-                  {/* BUTTON */}
-
                   <div className="mt-auto">
                     <AddToCart
-                      product={product}
+                      product={{
+                        id: product.id,
+                        title: product.title,
+                        price: product.price,
+                        image: product.thumbnail,
+                      }}
                     />
                   </div>
                 </div>

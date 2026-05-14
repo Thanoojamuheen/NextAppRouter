@@ -37,22 +37,14 @@ export const CartProvider = ({
 }) => {
   const [cart, setCart] = useState<Product[]>([]);
 
-  // ADD PRODUCT
-
   const addToCart = (product: Product) => {
-    setCart([...cart, product]);
-
-    alert("Product Added To Cart");
+    setCart((prev) => [...prev, product]);
   };
 
-  // REMOVE PRODUCT
-
   const removeFromCart = (id: number) => {
-    const updatedCart = cart.filter(
-      (item) => item.id !== id
+    setCart((prev) =>
+      prev.filter((item) => item.id !== id)
     );
-
-    setCart(updatedCart);
   };
 
   return (

@@ -1,6 +1,7 @@
 "use client";
 
 import Navbar from "../../components/Navbar";
+import Footer from "../../components/Footer";
 
 import { useCart } from "../../context/CartContext";
 
@@ -16,11 +17,11 @@ export default function Cart() {
     <>
       <Navbar />
 
-      <div className="container mt-5">
-        <h1>Your Cart</h1>
+      <div className="container py-5">
+        <h1 className="mb-4">Your Cart</h1>
 
         {cart.length === 0 ? (
-          <div className="card p-4 mt-4">
+          <div className="card p-4">
             <h4>No products added</h4>
           </div>
         ) : (
@@ -28,7 +29,7 @@ export default function Cart() {
             {cart.map((item) => (
               <div
                 key={item.id}
-                className="card p-3 mb-3 shadow"
+                className="card p-3 mb-3"
               >
                 <div className="row align-items-center">
                   <div className="col-md-2">
@@ -69,14 +70,12 @@ export default function Cart() {
               <h3>
                 Total: ${total.toFixed(2)}
               </h3>
-
-              <button className="btn btn-success mt-3">
-                Proceed To Checkout
-              </button>
             </div>
           </>
         )}
       </div>
+
+      <Footer />
     </>
   );
 }

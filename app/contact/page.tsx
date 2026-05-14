@@ -1,11 +1,12 @@
 import Navbar from "../../components/Navbar";
+import Footer from "../../components/Footer";
 
 export default function Contact() {
   return (
     <>
       <Navbar />
 
-      <div className="container mt-5">
+      <div className="container py-5">
         <h1>Contact Us</h1>
 
         <form className="mt-4">
@@ -22,9 +23,9 @@ export default function Contact() {
           />
 
           <textarea
-            placeholder="Enter Message"
             className="form-control mb-3"
             rows={5}
+            placeholder="Enter Message"
           ></textarea>
 
           <button className="btn btn-dark">
@@ -32,6 +33,8 @@ export default function Contact() {
           </button>
         </form>
       </div>
+
+      <Footer />
     </>
   );
 }

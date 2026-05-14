@@ -1,18 +1,26 @@
 "use client";
 
 import Link from "next/link";
+
 import { FaShoppingCart } from "react-icons/fa";
 
+import { useCart } from "../context/CartContext";
+
 export default function Navbar() {
+  const { cart } = useCart();
+
   return (
-    <nav className="navbar navbar-expand-lg bg-dark navbar-dark px-4">
+    <nav className="navbar navbar-expand-lg navbar-dark bg-dark px-4">
       <div className="container-fluid">
         <Link href="/" className="navbar-brand">
           ShopEasy
         </Link>
 
-        <div className="d-flex gap-3">
-          <Link href="/" className="nav-link text-white">
+        <div className="d-flex gap-3 align-items-center">
+          <Link
+            href="/"
+            className="nav-link text-white"
+          >
             Home
           </Link>
 
@@ -42,6 +50,10 @@ export default function Navbar() {
             className="nav-link text-white"
           >
             <FaShoppingCart />
+
+            <span className="ms-1">
+              ({cart.length})
+            </span>
           </Link>
         </div>
       </div>
